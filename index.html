@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Family & My World - English for Kids</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Navigation */
+.navbar {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #764ba2;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(245,87,108,0.4);
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.score-display {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+
+/* Pages */
+.page {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Home Page */
+.home-hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.home-hero h1 {
+    font-size: 3em;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+}
+
+.home-hero .emoji-row {
+    font-size: 4em;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.home-hero p {
+    font-size: 1.4em;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.start-btn {
+    padding: 20px 50px;
+    font-size: 1.5em;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 10px 30px rgba(67,233,123,0.4);
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(67,233,123,0.5);
+}
+
+/* Section Cards */
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.game-card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.game-card .icon {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+}
+
+.game-card h3 {
+    font-size: 1.3em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.game-card p {
+    color: #666;
+    font-size: 1em;
+}
+
+/* Section Header */
+.section-header {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 2.2em;
+    color: #764ba2;
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    font-size: 1.2em;
+    color: #666;
+}
+
+/* Flashcards */
+.flashcard-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.flashcard {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    position: relative;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.flashcard:hover {
+    transform: rotateY(5deg) scale(1.02);
+}
+
+.flashcard .card-emoji {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.flashcard .card-word {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+}
+
+.flashcard .card-speaker {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5em;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.flashcard .card-speaker:hover {
+    opacity: 1;
+}
+
+/* Family Tree */
+.family-tree-game {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+.tree-area {
+    border: 3px dashed #764ba2;
+    border-radius: 20px;
+    padding: 30px;
+    min-height: 300px;
+    margin: 20px 0;
+    background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
+    position: relative;
+}
+
+.tree-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.tree-slot {
+    width: 120px;
+    height: 120px;
+    border: 3px dashed #999;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.7);
+    transition: all 0.3s;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.tree-slot.filled {
+    border-style: solid;
+    border-color: #43e97b;
+    background: rgba(67,233,123,0.1);
+}
+
+.tree-slot .slot-emoji {
+    font-size: 2em;
+}
+
+.draggable-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 15px;
+}
+
+.drag-item {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+    border-radius: 15px;
+    cursor: grab;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: white;
+    user-select: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.drag-item:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+.drag-item.placed {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Quiz */
+.quiz-container {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 700px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.quiz-question {
+    font-size: 1.5em;
+    color: #333;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.quiz-option {
+    padding: 18px 25px;
+    border: 3px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+}
+
+.quiz-option:hover {
+    border-color: #764ba2;
+    background: #f3e5f5;
+}
+
+.quiz-option.correct {
+    border-color: #43e97b;
+    background: #e8f5e9;
+    animation: pulse 0.5s;
+}
+
+.quiz-option.wrong {
+    border-color: #f5576c;
+    background: #fce4ec;
+    animation: shake 0.5s;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* Dress Game */
+.dress-game {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+.weather-display {
+    font-size: 2em;
+    margin: 20px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+}
+
+.character-display {
+    font-size: 6em;
+    margin: 20px 0;
+    min-height: 120px;
+}
+
+.clothing-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.clothing-item {
+    padding: 15px 25px;
+    border: 3px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+}
+
+.clothing-item:hover {
+    transform: scale(1.05);
+    border-color: #764ba2;
+}
+
+.clothing-item.selected {
+    border-color: #43e97b;
+    background: #e8f5e9;
+}
+
+.clothing-item.wrong-choice {
+    border-color: #f5576c;
+    background: #fce4ec;
+}
+
+/* Seasons Matching */
+.matching-game {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+.matching-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.match-card {
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid transparent;
+}
+
+.match-card.season {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    color: #333;
+}
+
+.match-card.description {
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    color: #333;
+}
+
+.match-card.selected {
+    border-color: #764ba2;
+    transform: scale(1.05);
+}
+
+.match-card.matched {
+    border-color: #43e97b;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Phonics */
+.phonics-game {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+.letter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.letter-card {
+    padding: 20px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 15px;
+    font-size: 2.5em;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(245,87,108,0.3);
+}
+
+.letter-card:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.sight-words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.sight-word-card {
+    padding: 25px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border-radius: 15px;
+    font-size: 1.8em;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.sight-word-card:hover {
+    transform: scale(1.05);
+}
+
+/* Feedback */
+.feedback {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 30px 50px;
+    border-radius: 20px;
+    font-size: 2em;
+    font-weight: bold;
+    z-index: 2000;
+    animation: popIn 0.5s ease;
+    display: none;
+}
+
+.feedback.show {
+    display: block;
+}
+
+.feedback.correct {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+}
+
+.feedback.wrong {
+    background: linear-gradient(135deg, #f5576c 0%, #ff6b6b 100%);
+    color: white;
+}
+
+@keyframes popIn {
+    0% { transform: translate(-50%, -50%) scale(0); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Congratulations */
+.congrats-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.congrats-overlay.show {
+    display: flex;
+}
+
+.congrats-box {
+    background: white;
+    border-radius: 30px;
+    padding: 50px;
+    text-align: center;
+    animation: popIn 0.5s ease;
+    max-width: 500px;
+}
+
+.congrats-box .emoji-big {
+    font-size: 5em;
+    margin-bottom: 20px;
+}
+
+.congrats-box h2 {
+    font-size: 2.5em;
+    color: #764ba2;
+    margin-bottom: 15px;
+}
+
+.congrats-box p {
+    font-size: 1.3em;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.congrats-btn {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.congrats-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Progress Bar */
+.progress-bar-container {
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    padding: 15px 25px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 20px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+
+/* Back button */
+.back-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Guess Character */
+.guess-game {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.guess-description {
+    font-size: 1.4em;
+    color: #333;
+    margin: 20px 0;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 15px;
+    line-height: 1.6;
+}
+
+.guess-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.guess-option {
+    padding: 20px;
+    border: 3px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+}
+
+.guess-option:hover {
+    border-color: #764ba2;
+    transform: scale(1.03);
+}
+
+/* Next button */
+.next-btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.next-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .home-hero h1 { font-size: 2em; }
+    .home-hero .emoji-row { font-size: 2.5em; }
+    .navbar { flex-direction: column; }
+    .nav-links { justify-content: center; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .flashcard-container { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .section-header h2 { font-size: 1.6em; }
+}
+
+/* Stars animation */
+.star-animation {
+    position: fixed;
+    pointer-events: none;
+    z-index: 4000;
+    font-size: 2em;
+    animation: starFloat 1.5s ease forwards;
+}
+
+@keyframes starFloat {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+}
+
+/* Sub-menu for games */
+.submenu {
+    display: none;
+}
+
+.submenu.active {
+    display: block;
+}
+
+.game-title {
+    text-align: center;
+    font-size: 1.8em;
+    color: #333;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+}
+
+/* Weather listening */
+.listening-game {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.listen-btn {
+    padding: 20px 40px;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    cursor: pointer;
+    margin: 20px 0;
+    transition: all 0.3s;
+}
+
+.listen-btn:hover {
+    transform: scale(1.05);
+}
+
+.listen-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.listen-option {
+    padding: 20px;
+    border: 3px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+}
+
+.listen-option:hover {
+    border-color: #4facfe;
+    background: #e3f2fd;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    top: -10px;
+    z-index: 5000;
+    pointer-events: none;
+    animation: confettiFall 3s ease forwards;
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">📚 English Fun!</div>
+        <div class="nav-links">
+            <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+            <button class="nav-btn" onclick="showPage('unit3')">👨‍👩‍👧‍👦 Unit 3</button>
+            <button class="nav-btn" onclick="showPage('unit4')">🌤️ Unit 4</button>
+            <button class="nav-btn" onclick="showPage('phonics')">🔤 Phonics</button>
+        </div>
+        <div class="score-display">⭐ <span id="totalScore">0</span> stars</div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+        <div class="home-hero">
+            <div class="emoji-row">👨‍👩‍👧‍👦 🌍 ☀️ 🌧️</div>
+            <h1>My Family & My World</h1>
+            <p>Welcome! Let's learn English together!<br>Term 2 • Units 3-4 • Grade 3</p>
+            <button class="start-btn" onclick="showPage('unit3')">🚀 Start Learning!</button>
+            <div style="margin-top:30px;">
+                <div class="section-grid">
+                    <div class="game-card" onclick="showPage('unit3')">
+                        <div class="icon">👨‍👩‍👧‍👦</div>
+                        <h3>Unit 3: People I Love</h3>
+                        <p>Family, character & appearance</p>
+                    </div>
+                    <div class="game-card" onclick="showPage('unit4')">
+                        <div class="icon">🌤️</div>
+                        <h3>Unit 4: Weather</h3>
+                        <p>Seasons, weather & clothes</p>
+                    </div>
+                    <div class="game-card" onclick="showPage('phonics')">
+                        <div class="icon">🔤</div>
+                        <h3>Phonics Corner</h3>
+                        <p>Letters r-z & sight words</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIT 3 PAGE -->
+    <div id="page-unit3" class="page">
+        <div class="section-header">
+            <h2>👨‍👩‍👧‍👦 Unit 3: People I Love</h2>
+            <p>Learn about family, personality and appearance!</p>
+        </div>
+        <div class="section-grid">
+            <div class="game-card" onclick="showSubPage('u3-flashcards')">
+                <div class="icon">🃏</div>
+                <h3>Flashcards</h3>
+                <p>Learn words with pictures & sounds</p>
+            </div>
+            <div class="game-card" onclick="showSubPage('u3-familytree')">
+                <div class="icon">🌳</div>
+                <h3>Build My Family Tree</h3>
+                <p>Drag & drop family members</p>
+            </div>
+            <div class="game-card" onclick="showSubPage('u3-guess')">
+                <div class="icon">🕵️</div>
+                <h3>Guess the Character</h3>
+                <p>Match descriptions to people</p>
+            </div>
+            <div class="game-card" onclick="showSubPage('u3-grammar')">
+                <div class="icon">✏️</div>
+                <h3>Grammar Quiz</h3>
+                <p>Have got / to be / pronouns</p>
+            </div>
+        </div>
+
+        <!-- U3 Flashcards Subpage -->
+        <div id="u3-flashcards" class="submenu">
+            <button class="back-btn" onclick="hideSubPage('u3-flashcards')">← Back to Unit 3</button>
+            <div class="game-title">🃏 Family & People Flashcards</div>
+            
+            <h3 style="text-align:center;margin:15px 0;color:#764ba2;">👨‍👩‍👧‍👦 Family Members</h3>
+            <div class="flashcard-container" id="family-cards"></div>
+            
+            <h3 style="text-align:center;margin:25px 0 15px;color:#764ba2;">😊 Personality Adjectives</h3>
+            <div class="flashcard-container" id="personality-cards"></div>
+            
+            <h3 style="text-align:center;margin:25px 0 15px;color:#764ba2;">👁️ Appearance</h3>
+            <div class="flashcard-container" id="appearance-cards"></div>
+        </div>
+
+        <!-- U3 Family Tree Subpage -->
+        <div id="u3-familytree" class="submenu">
+            <button class="back-btn" onclick="hideSubPage('u3-familytree')">← Back to Unit 3</button>
+            <div class="game-title">🌳 Build My Family Tree</div>
+            <div class="family-tree-game">
+                <p style="font-size:1.2em;margin-bottom:15px;">Drag each family member to the correct spot!</p>
+                <div class="draggable-items" id="drag-items"></div>
+                <div class="tree-area">
+                    <h3 style="color:#2e7d32;margin-bottom:15px;">🌳 My Family Tree</h3>
+                    <div class="tree-slots" id="tree-slots"></div>
+                </div>
+                <button class="next-btn" onclick="checkFamilyTree()">✅ Check Answers</button>
+                <button class="next-btn" onclick="resetFamilyTree()" style="background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);">🔄 Reset</button>
+            </div>
+        </div>
+
+        <!-- U3 Guess Character Subpage -->
+        <div id="u3-guess" class="submenu">
+            <button class="back-btn" onclick="hideSubPage('u3-guess')">← Back to Unit 3</button>
+            <div class="game-title">🕵️ Guess the Character</div>
+            <div class="guess-game" id="guess-game-area"></div>
+        </div>
+
+        <!-- U3 Grammar Subpage -->
+        <div id="u3-grammar" class="submenu">
+            <button class="back-btn" onclick="hideSubPage('u3-grammar')">← Back to Unit 3</button>
+            <div class="game-title">✏️ Grammar Quiz</div>
+            <div class="quiz-container" id="grammar-quiz-area"></div>
+        </div>
+    </div>
+
+    <!-- UNIT 4 PAGE -->
+    <div id="page-unit4" class="page">
+        <div class="section-header">
+            <h2>🌤️ Unit 4: Weather</h2>
+            <p>Learn about seasons, weather and clothes!</p>
+        </div>
+        <div class="section-grid">
+            <div class="game-card" onclick="showSubPage('u4-dress')">
+                <div class="icon">👗</div>
+                <h3>Dress the Character</h3>
+                <p>Choose clothes for the weather</p>
+            </div>
+            <div class="game-card" onclick="showSubPage('u4-seasons')">
+                <div class="icon">🍂</div>
+                <h3>Seasons Matching</h3>
+                <p>Match seasons to descriptions</p>
+            </div>
+            <div class="game-card" onclick="showSubPage('u4-listening')">
+                <div class="icon">👂</div>
+                <h3>Weather Listening</h3>
+                <p>Listen and choose the weather</p>
+            </div>
+        </div>
+
+        <!-- U4 Dress Subpage -->
+        <div id="u4-dress" class="submenu">
+            <button class="back-btn" onclick="hideSubPage('u4-dress')">← Back to Unit 4</button>
+            <div class="game-title">👗 Dress the Character</div>
+            <div class="dress-game" id="dress-game-area"></div>
+        </div>
+
+        <!-- U4 Seasons Subpage -->
+        <div id="u4-seasons" class="submenu">
+            <button class="back-btn" onclick="hideSubPage('u4-seasons')">← Back to Unit 4</button>
+            <div class="game-title">🍂 Seasons Matching</div>
+            <div class="matching-game" id="seasons-game-area"></div>
+        </div>
+
+        <!-- U4 Listening Subpage -->
+        <div id="u4-listening" class="submenu">
+            <button class="back-btn" onclick="hideSubPage('u4-listening')">← Back to Unit 4</button>
+            <div class="game-title">👂 Weather Listening Game</div>
+            <div class="listening-game" id="listening-game-area"></div>
+        </div>
+    </div>
+
+    <!-- PHONICS PAGE -->
+    <div id="page-phonics" class="page">
+        <div class="section-header">
+            <h2>🔤 Phonics Corner</h2>
+            <p>Learn letters r-z and sight words!</p>
+        </div>
+        <div class="section-grid">
+            <div class="game-card" onclick="showSubPage('ph-letters')">
+                <div class="icon">🔡</div>
+                <h3>Letters R-Z</h3>
+                <p>Click to hear each letter</p>
+            </div>
+            <div class="game-card" onclick="showSubPage('ph-sounds')">
+                <div class="icon">🎵</div>
+                <h3>Sounds Game</h3>
+                <p>Match sounds to letters</p>
+            </div>
+            <div class="game-card" onclick="showSubPage('ph-sight')">
+                <div class="icon">👀</div>
+                <h3>Sight Words</h3>
+                <p>Learn common words</p>
+            </div>
+        </div>
+
+        <!-- Phonics Letters Subpage -->
+        <div id="ph-letters" class="submenu">
+            <button class="back-btn" onclick="hideSubPage('ph-letters')">← Back to Phonics</button>
+            <div class="game-title">🔡 Letters R-Z — Click to Hear!</div>
+            <div class="phonics-game">
+                <div class="letter-grid" id="letter-grid"></div>
+            </div>
+        </div>
+
+        <!-- Phonics Sounds Subpage -->
+        <div id="ph-sounds" class="submenu">
+            <button class="back-btn" onclick="hideSubPage('ph-sounds')">← Back to Phonics</button>
+            <div class="game-title">🎵 Sound Matching Game</div>
+            <div class="phonics-game" id="sounds-game-area"></div>
+        </div>
+
+        <!-- Phonics Sight Words Subpage -->
+        <div id="ph-sight" class="submenu">
+            <button class="back-btn" onclick="hideSubPage('ph-sight')">← Back to Phonics</button>
+            <div class="game-title">👀 Sight Words Flashcards</div>
+            <div class="phonics-game">
+                <p style="font-size:1.2em;margin-bottom:20px;">Click each word to hear it!</p>
+                <div class="sight-words-grid" id="sight-words-grid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback popup -->
+<div id="feedback" class="feedback"></div>
+
+<!-- Congratulations overlay -->
+<div id="congrats" class="congrats-overlay">
+    <div class="congrats-box">
+        <div class="emoji-big">🎉</div>
+        <h2>Congratulations!</h2>
+        <p id="congrats-text">You did an amazing job!</p>
+        <button class="congrats-btn" onclick="closeCongrats()">Continue Learning! 🚀</button>
+    </div>
+</div>
+
+<script>
+// ==================== GLOBAL STATE ====================
+let totalScore = 0;
+let currentQuizIndex = 0;
+let currentGuessIndex = 0;
+let currentDressIndex = 0;
+let currentListenIndex = 0;
+
+// ==================== NAVIGATION ====================
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    // Hide all submenus
+    document.querySelectorAll('.submenu').forEach(s => s.classList.remove('active'));
+}
+
+function showSubPage(id) {
+    document.querySelectorAll('.submenu').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    
+    // Initialize games
+    if(id === 'u3-flashcards') initFlashcards();
+    if(id === 'u3-familytree') initFamilyTree();
+    if(id === 'u3-guess') { currentGuessIndex = 0; initGuessGame(); }
+    if(id === 'u3-grammar') { currentQuizIndex = 0; initGrammarQuiz(); }
+    if(id === 'u4-dress') { currentDressIndex = 0; initDressGame(); }
+    if(id === 'u4-seasons') initSeasonsGame();
+    if(id === 'u4-listening') { currentListenIndex = 0; initListeningGame(); }
+    if(id === 'ph-letters') initLetters();
+    if(id === 'ph-sounds') initSoundsGame();
+    if(id === 'ph-sight') initSightWords();
+}
+
+function hideSubPage(id) {
+    document.getElementById(id).classList.remove('active');
+}
+
+// ==================== SPEECH ====================
+function speak(text) {
+    if('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.8;
+        utterance.pitch = 1.1;
+        window.speechSynthesis.speak(utterance);
+    }
+}
+
+// ==================== SCORE & FEEDBACK ====================
+function addScore(points) {
+    totalScore += points;
+    document.getElementById('totalScore').textContent = totalScore;
+    createStarAnimation();
+}
+
+function createStarAnimation() {
+    const star = document.createElement('div');
+    star.className = 'star-animation';
+    star.textContent = '⭐';
+    star.style.left = Math.random() * 80 + 10 + '%';
+    star.style.top = Math.random() * 50 + 25 + '%';
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 1500);
+}
+
+function showFeedback(correct) {
+    const fb = document.getElementById('feedback');
+    fb.className = 'feedback show ' + (correct ? 'correct' : 'wrong');
+    fb.textContent = correct ? '✅ Correct! Great job!' : '❌ Try again!';
+    if(correct) {
+        speak("Great job!");
+        addScore(1);
+    } else {
+        speak("Try again!");
+    }
+    setTimeout(() => { fb.className = 'feedback'; }, 1500);
+}
+
+function showCongrats(message) {
+    document.getElementById('congrats-text').textContent = message;
+    document.getElementById('congrats').classList.add('show');
+    createConfetti();
+    speak("Congratulations! You did an amazing job!");
+}
+
+function closeCongrats() {
+    document.getElementById('congrats').classList.remove('show');
+}
+
+function createConfetti() {
+    const colors = ['#f5576c','#43e97b','#4facfe','#fda085','#a18cd1','#f6d365'];
+    for(let i = 0; i < 30; i++) {
+        setTimeout(() => {
+            const conf = document.createElement('div');
+            conf.className = 'confetti';
+            conf.style.left = Math.random() * 100 + '%';
+            conf.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            conf.style.color = colors[Math.floor(Math.random()*colors.length)];
+            conf.textContent = ['🎉','⭐','🌟','✨','🎊'][Math.floor(Math.random()*5)];
+            document.body.appendChild(conf);
+            setTimeout(() => conf.remove(), 3000);
+        }, i * 100);
+    }
+}
+
+// ==================== UNIT 3: FLASHCARDS ====================
+const familyVocab = [
+    {word:'brother', emoji:'👦'},
+    {word:'sister', emoji:'👧'},
+    {word:'dad', emoji:'👨'},
+    {word:'mum', emoji:'👩'},
+    {word:'grandpa', emoji:'👴'},
+    {word:'grandma', emoji:'👵'}
+];
+
+const personalityVocab = [
+    {word:'clever', emoji:'🧠'},
+    {word:'friendly', emoji:'🤝'},
+    {word:'funny', emoji:'😂'},
+    {word:'kind', emoji:'💝'},
+    {word:'naughty', emoji:'😈'},
+    {word:'shy', emoji:'😳'}
+];
+
+const appearanceVocab = [
+    {word:'beard', emoji:'🧔'},
+    {word:'brown eyes', emoji:'👁️'},
+    {word:'curly hair', emoji:'👩‍🦱'},
+    {word:'dark hair', emoji:'🖤'},
+    {word:'fair hair', emoji:'💇'},
+    {word:'glasses', emoji:'👓'},
+    {word:'moustache', emoji:'👨'},
+    {word:'ponytail', emoji:'👱‍♀️'}
+];
+
+function initFlashcards() {
+    renderFlashcards('family-cards', familyVocab);
+    renderFlashcards('personality-cards', personalityVocab);
+    renderFlashcards('appearance-cards', appearanceVocab);
+}
+
+function renderFlashcards(containerId, data) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    data.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'flashcard';
+        card.innerHTML = `
+            <span class="card-speaker" onclick="event.stopPropagation();speak('${item.word}')">🔊</span>
+            <div class="card-emoji">${item.emoji}</div>
+            <div class="card-word">${item.word}</div>
+        `;
+        card.onclick = () => speak(item.word);
+        container.appendChild(card);
+    });
+}
+
+// ==================== UNIT 3: FAMILY TREE ====================
+const familyTreeData = [
+    {role:'Grandpa', emoji:'👴', label:'My grandpa'},
+    {role:'Grandma', emoji:'👵', label:'My grandma'},
+    {role:'Dad', emoji:'👨', label:'My dad'},
+    {role:'Mum', emoji:'👩', label:'My mum'},
+    {role:'Brother', emoji:'👦', label:'My brother'},
+    {role:'Sister', emoji:'👧', label:'My sister'}
+];
+
+let familyTreeState = {};
+
+function initFamilyTree() {
+    familyTreeState = {};
+    const slotsContainer = document.getElementById('tree-slots');
+    const dragContainer = document.getElementById('drag-items');
+    
+    slotsContainer.innerHTML = '';
+    dragContainer.innerHTML = '';
+    
+    // Create slots
+    familyTreeData.forEach((item, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'tree-slot';
+        slot.id = 'slot-' + idx;
+        slot.innerHTML = `<div class="slot-emoji">❓</div><div>${item.label}</div>`;
+        slot.dataset.index = idx;
+        
+        slot.addEventListener('dragover', (e) => { e.preventDefault(); slot.style.background='rgba(67,233,123,0.3)'; });
+        slot.addEventListener('dragleave', () => { slot.style.background='rgba(255,255,255,0.7)'; });
+        slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slot.style.background='rgba(255,255,255,0.7)';
+            const dragData = e.dataTransfer.getData('text/plain');
+            const dragItem = JSON.parse(dragData);
+            familyTreeState[idx] = dragItem.role;
+            slot.innerHTML = `<div class="slot-emoji">${dragItem.emoji}</div><div>${dragItem.role}</div>`;
+            slot.classList.add('filled');
+            document.getElementById('drag-' + dragItem.role).classList.add('placed');
+        });
+        
+        // Touch support
+        slot.addEventListener('touchmove', (e) => e.preventDefault());
+        
+        slotsContainer.appendChild(slot);
+    });
+    
+    // Create draggable items (shuffled)
+    const shuffled = [...familyTreeData].sort(() => Math.random() - 0.5);
+    shuffled.forEach(item => {
+        const drag = document.createElement('div');
+        drag.className = 'drag-item';
+        drag.id = 'drag-' + item.role;
+        drag.textContent = item.emoji + ' ' + item.role;
+        drag.draggable = true;
+        
+        drag.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', JSON.stringify(item));
+        });
+        
+        // Touch support
+        let touchClone = null;
+        drag.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            touchClone = drag.cloneNode(true);
+            touchClone.style.position = 'fixed';
+            touchClone.style.zIndex = '9999';
+            touchClone.style.pointerEvents = 'none';
+            touchClone.style.opacity = '0.8';
+            document.body.appendChild(touchClone);
+            moveTouchClone(touch);
+            drag._touchData = item;
+        });
+        
+        drag.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if(touchClone) moveTouchClone(e.touches[0]);
+        });
+        
+        drag.addEventListener('touchend', (e) => {
+            if(touchClone) {
+                touchClone.remove();
+                touchClone = null;
+            }
+            const touch = e.changedTouches[0];
+            const target = document.elementFromPoint(touch.clientX, touch.clientY);
+            if(target) {
+                const slot = target.closest('.tree-slot');
+                if(slot) {
+                    const idx = parseInt(slot.dataset.index);
+                    familyTreeState[idx] = drag._touchData.role;
+                    slot.innerHTML = `<div class="slot-emoji">${drag._touchData.emoji}</div><div>${drag._touchData.role}</div>`;
+                    slot.classList.add('filled');
+                    drag.classList.add('placed');
+                }
+            }
+        });
+        
+        dragContainer.appendChild(drag);
+    });
+}
+
+function moveTouchClone(touch) {
+    const clone = document.querySelector('.drag-item[style*="fixed"]');
+    if(clone) {
+        clone.style.left = (touch.clientX - 50) + 'px';
+        clone.style.top = (touch.clientY - 25) + 'px';
+    }
+}
+
+function checkFamilyTree() {
+    let correct = 0;
+    familyTreeData.forEach((item, idx) => {
+        if(familyTreeState[idx] === item.role) correct++;
+    });
+    
+    if(correct === familyTreeData.length) {
+        showFeedback(true);
+        addScore(3);
+        showCongrats('You built the perfect family tree! 🌳');
+    } else {
+        showFeedback(false);
+        // Highlight correct/wrong
+        familyTreeData.forEach((item, idx) => {
+            const slot = document.getElementById('slot-' + idx);
+            if(familyTreeState[idx] === item.role) {
+                slot.style.borderColor = '#43e97b';
+            } else if(familyTreeState[idx]) {
+                slot.style.borderColor = '#f5576c';
+            }
+        });
+    }
+}
+
+function resetFamilyTree() {
+    initFamilyTree();
+}
+
+// ==================== UNIT 3: GUESS CHARACTER ====================
+const guessQuestions = [
+    {
+        description: "She is my mother's mother. She has grey hair and kind eyes. She is very kind.",
+        options: ['grandma', 'sister', 'mum', 'aunt'],
+        answer: 'grandma'
+    },
+    {
+        description: "He is my father's father. He has a beard and glasses. He is very clever.",
+        options: ['brother', 'grandpa', 'dad', 'uncle'],
+        answer: 'grandpa'
+    },
+    {
+        description: "She has curly hair and brown eyes. She is funny and friendly. She is my father's daughter.",
+        options: ['grandma', 'mum', 'sister', 'aunt'],
+        answer: 'sister'
+    },
+    {
+        description: "He has got dark hair. He is tall and clever. He is my mother's son.",
+        options: ['grandpa', 'brother', 'dad', 'uncle'],
+        answer: 'brother'
+    },
+    {
+        description: "She has got fair hair and blue eyes. She is kind and friendly. She is my father's wife.",
+        options: ['sister', 'grandma', 'mum', 'aunt'],
+        answer: 'mum'
+    }
+];
+
+function initGuessGame() {
+    renderGuessQuestion();
+}
+
+function renderGuessQuestion() {
+    const area = document.getElementById('guess-game-area');
+    if(currentGuessIndex >= guessQuestions.length) {
+        showCongrats('You are a character detective! 🕵️ All correct!');
+        currentGuessIndex = 0;
+        return;
+    }
+    
+    const q = guessQuestions[currentGuessIndex];
+    let optionsHTML = '';
+    const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+    shuffledOptions.forEach(opt => {
+        optionsHTML += `<div class="guess-option" onclick="checkGuess('${opt}','${q.answer}',this)">${opt}</div>`;
+    });
+    
+    area.innerHTML = `
+        <p style="font-size:1.1em;color:#666;">Question ${currentGuessIndex + 1} of ${guessQuestions.length}</p>
+        <div class="guess-description">"${q.description}"</div>
+        <p style="font-size:1.2em;margin:15px 0;font-weight:bold;">Who is it? 🤔</p>
+        <div class="guess-options">${optionsHTML}</div>
+    `;
+    
+    speak(q.description);
+}
+
+function checkGuess(selected, answer, element) {
+    const options = element.parentElement.querySelectorAll('.guess-option');
+    options.forEach(opt => opt.style.pointerEvents = 'none');
+    
+    if(selected === answer) {
+        element.style.borderColor = '#43e97b';
+        element.style.background = '#e8f5e9';
+        showFeedback(true);
+        addScore(2);
+    } else {
+        element.style.borderColor = '#f5576c';
+        element.style.background = '#fce4ec';
+        showFeedback(false);
+        // Highlight correct answer
+        options.forEach(opt => {
+            if(opt.textContent === answer) {
+                opt.style.borderColor = '#43e97b';
+                opt.style.background = '#e8f5e9';
+            }
+        });
+    }
+    
+    setTimeout(() => {
+        currentGuessIndex++;
+        renderGuessQuestion();
+    }, 2000);
+}
+
+// ==================== UNIT 3: GRAMMAR QUIZ ====================
+const grammarQuestions = [
+    {
+        question: "She ___ got curly hair.",
+        options: ['has', 'have', 'is', 'are'],
+        answer: 'has'
+    },
+    {
+        question: "He ___ my brother.",
+        options: ['is', 'are', 'has', 'have'],
+        answer: 'is'
+    },
+    {
+        question: "I ___ got a sister.",
+        options: ['has', 'have', 'am', 'is'],
+        answer: 'have'
+    },
+    {
+        question: "___ name is Tom. (he)",
+        options: ['Her', 'His', 'My', 'Your'],
+        answer: 'His'
+    },
+    {
+        question: "This is Anna. ___ is my friend.",
+        options: ['He', 'She', 'It', 'They'],
+        answer: 'She'
+    },
+    {
+        question: "My grandma ___ got glasses.",
+        options: ['has', 'have', 'is', 'are'],
+        answer: 'has'
+    },
+    {
+        question: "Give the book to ___. (she)",
+        options: ['she', 'her', 'his', 'him'],
+        answer: 'her'
+    },
+    {
+        question: "___ got a beard? Yes, he has.",
+        options: ['Has he', 'Have he', 'Is he', 'Does he'],
+        answer: 'Has he'
+    },
+    {
+        question: "She is ___ honest person.",
+        options: ['a', 'an', 'the', '---'],
+        answer: 'an'
+    },
+    {
+        question: "They ___ funny and friendly.",
+        options: ['is', 'am', 'are', 'has'],
+        answer: 'are'
+    }
+];
+
+function initGrammarQuiz() {
+    renderGrammarQuestion();
+}
+
+function renderGrammarQuestion() {
+    const area = document.getElementById('grammar-quiz-area');
+    if(currentQuizIndex >= grammarQuestions.length) {
+        showCongrats('Grammar master! ✏️ You know your rules!');
+        currentQuizIndex = 0;
+        return;
+    }
+    
+    const q = grammarQuestions[currentQuizIndex];
+    let optionsHTML = '';
+    q.options.forEach(opt => {
+        optionsHTML += `<div class="quiz-option" onclick="checkGrammar('${opt}','${q.answer}',this)">${opt}</div>`;
+    });
+    
+    area.innerHTML = `
+        <p style="color:#666;margin-bottom:15px;">Question ${currentQuizIndex + 1} of ${grammarQuestions.length}</p>
+        <div class="quiz-question">${q.question}</div>
+        <div class="quiz-options">${optionsHTML}</div>
+    `;
+}
+
+function checkGrammar(selected, answer, element) {
+    const options = element.parentElement.querySelectorAll('.quiz-option');
+    options.forEach(opt => opt.style.pointerEvents = 'none');
+    
+    if(selected === answer) {
+        element.classList.add('correct');
+        showFeedback(true);
+        addScore(2);
+    } else {
+        element.classList.add('wrong');
+        showFeedback(false);
+        options.forEach(opt => {
+            if(opt.textContent === answer) opt.classList.add('correct');
+        });
+    }
+    
+    setTimeout(() => {
+        currentQuizIndex++;
+        renderGrammarQuestion();
+    }, 2000);
+}
+
+// ==================== UNIT 4: DRESS GAME ====================
+const dressScenarios = [
+    {
+        weather: "It's snowy! ❄️🌨️",
+        correct: ['hat', 'gloves', 'jacket', 'boots'],
+        wrong: ['shorts', 'T-shirt', 'dress', 'skirt'],
+        character: '🧒'
+    },
+    {
+        weather: "It's sunny and hot! ☀️🌡️",
+        correct: ['T-shirt', 'shorts', 'dress', 'shoes'],
+        wrong: ['jacket', 'gloves', 'hat', 'boots'],
+        character: '👧'
+    },
+    {
+        weather: "It's rainy! 🌧️☔",
+        correct: ['jacket', 'boots', 'hat'],
+        wrong: ['shorts', 'T-shirt', 'skirt', 'dress'],
+        character: '👦'
+    },
+    {
+        weather: "It's windy! 💨🍃",
+        correct: ['jacket', 'jeans', 'hat'],
+        wrong: ['shorts', 'T-shirt', 'dress', 'skirt'],
+        character: '🧒'
+    },
+    {
+        weather: "It's cold! 🥶❄️",
+        correct: ['jacket', 'gloves', 'hat', 'boots', 'jeans'],
+        wrong: ['shorts', 'T-shirt', 'skirt', 'dress'],
+        character: '👧'
+    }
+];
+
+const allClothes = ['boots','dress','gloves','hat','jacket','jeans','shoes','shorts','skirt','T-shirt'];
+const clothesEmojis = {
+    'boots':'👢','dress':'👗','gloves':'🧤','hat':'🎩','jacket':'🧥',
+    'jeans':'👖','shoes':'👟','shorts':'🩳','skirt':'👗','T-shirt':'👕'
+};
+
+let dressSelected = [];
+
+function initDressGame() {
+    dressSelected = [];
+    renderDressScenario();
+}
+
+function renderDressScenario() {
+    const area = document.getElementById('dress-game-area');
+    if(currentDressIndex >= dressScenarios.length) {
+        showCongrats('Fashion expert! 👗 You know what to wear!');
+        currentDressIndex = 0;
+        return;
+    }
+    
+    const scenario = dressScenarios[currentDressIndex];
+    dressSelected = [];
+    
+    let clothesHTML = '';
+    const shuffledClothes = [...allClothes].sort(() => Math.random() - 0.5);
+    shuffledClothes.forEach(item => {
+        clothesHTML += `<div class="clothing-item" id="cloth-${item}" onclick="selectClothing('${item}')">${clothesEmojis[item]} ${item}</div>`;
+    });
+    
+    area.innerHTML = `
+        <p style="font-size:1.1em;color:#666;">Scenario ${currentDressIndex + 1} of ${dressScenarios.length}</p>
+        <div class="weather-display">${scenario.weather}</div>
+        <div class="character-display">${scenario.character}</div>
+        <p style="font-size:1.2em;margin:15px 0;">Choose the right clothes! 👇</p>
+        <div class="clothing-options">${clothesHTML}</div>
+        <button class="next-btn" onclick="checkDress()">✅ Check Clothes</button>
+    `;
+    
+    speak(scenario.weather.replace(/[❄️🌨️☀️🌡️🌧️☔💨🍃🥶]/g, ''));
+}
+
+function selectClothing(item) {
+    const el = document.getElementById('cloth-' + item);
+    if(el.classList.contains('selected')) {
+        el.classList.remove('selected');
+        dressSelected = dressSelected.filter(c => c !== item);
+    } else {
+        el.classList.add('selected');
+        dressSelected.push(item);
+    }
+}
+
+function checkDress() {
+    const scenario = dressScenarios[currentDressIndex];
+    let allCorrect = true;
+    
+    // Check if all correct items are selected
+    scenario.correct.forEach(item => {
+        if(!dressSelected.includes(item)) allCorrect = false;
+    });
+    
+    // Check if any wrong items are selected
+    dressSelected.forEach(item => {
+        if(!scenario.correct.includes(item)) {
+            allCorrect = false;
+            document.getElementById('cloth-' + item).classList.add('wrong-choice');
+        }
+    });
+    
+    if(allCorrect && dressSelected.length === scenario.correct.length) {
+        showFeedback(true);
+        addScore(3);
+        // Highlight correct
+        scenario.correct.forEach(item => {
+            document.getElementById('cloth-' + item).style.borderColor = '#43e97b';
+            document.getElementById('cloth-' + item).style.background = '#e8f5e9';
+        });
+    } else {
+        showFeedback(false);
+        // Show correct answers
+        scenario.correct.forEach(item => {
+            const el = document.getElementById('cloth-' + item);
+            el.style.borderColor = '#43e97b';
+            el.style.background = '#e8f5e9';
+        });
+    }
+    
+    setTimeout(() => {
+        currentDressIndex++;
+        renderDressScenario();
+    }, 2500);
+}
+
+// ==================== UNIT 4: SEASONS MATCHING ====================
+const seasonsData = [
+    {season: 'Spring 🌸', desc: 'Flowers bloom, it gets warm'},
+    {season: 'Summer ☀️', desc: 'Hot and sunny, long days'},
+    {season: 'Autumn 🍂', desc: 'Leaves fall, it gets cool'},
+    {season: 'Winter ❄️', desc: 'Cold and snowy, short days'}
+];
+
+let selectedSeason = null;
+let matchedPairs = 0;
+
+function initSeasonsGame() {
+    matchedPairs = 0;
+    selectedSeason = null;
+    const area = document.getElementById('seasons-game-area');
+    
+    const shuffledDescs = [...seasonsData].sort(() => Math.random() - 0.5);
+    
+    let html = '<p style="font-size:1.2em;margin-bottom:20px;">Match each season to its description! 🍂</p>';
+    html += '<div class="matching-grid">';
+    
+    // Seasons column
+    seasonsData.forEach((item, idx) => {
+        html += `<div class="match-card season" id="season-${idx}" onclick="selectSeasonCard(${idx},'season')">${item.season}</div>`;
+    });
+    
+    // Descriptions column (shuffled)
+    shuffledDescs.forEach((item, idx) => {
+        const origIdx = seasonsData.findIndex(s => s.season === item.season);
+        html += `<div class="match-card description" id="desc-${origIdx}" onclick="selectSeasonCard(${origIdx},'desc')">${item.desc}</div>`;
+    });
+    
+    html += '</div>';
+    html += '<button class="next-btn" onclick="initSeasonsGame()" style="margin-top:20px;">🔄 Restart</button>';
+    area.innerHTML = html;
+}
+
+function selectSeasonCard(idx, type) {
+    if(type === 'season') {
+        // Deselect previous
+        document.querySelectorAll('.match-card.season').forEach(c => c.classList.remove('selected'));
+        document.getElementById('season-' + idx).classList.add('selected');
+        selectedSeason = idx;
+    } else if(type === 'desc' && selectedSeason !== null) {
+        if(parseInt(idx) === selectedSeason) {
+            // Correct match
+            document.getElementById('season-' + selectedSeason).classList.add('matched');
+            document.getElementById('desc-' + idx).classList.add('matched');
+            document.getElementById('season-' + selectedSeason).classList.remove('selected');
+            showFeedback(true);
+            addScore(2);
+            matchedPairs++;
+            selectedSeason = null;
+            
+            if(matchedPairs === seasonsData.length) {
+                setTimeout(() => showCongrats('You know all the seasons! 🌍🎉'), 1000);
+            }
+        } else {
+            showFeedback(false);
+            document.getElementById('season-' + selectedSeason).classList.remove('selected');
+            selectedSeason = null;
+        }
+    }
+}
+
+// ==================== UNIT 4: WEATHER LISTENING ====================
+const listeningQuestions = [
+    {sentence: "It's cold and snowy today.", answer: "snowy", options: ["sunny","snowy","rainy","windy"]},
+    {sentence: "It is hot and sunny outside.", answer: "sunny", options: ["cold","windy","sunny","snowy"]},
+    {sentence: "It's raining a lot today.", answer: "rainy", options: ["rainy","sunny","snowy","hot"]},
+    {sentence: "The wind is blowing very hard.", answer: "windy", options: ["snowy","rainy","hot","windy"]},
+    {sentence: "It is very cold today.", answer: "cold", options: ["hot","cold","sunny","rainy"]},
+    {sentence: "It's hot today. I need water!", answer: "hot", options: ["cold","windy","hot","snowy"]}
+];
+
+function initListeningGame() {
+    renderListeningQuestion();
+}
+
+function renderListeningQuestion() {
+    const area = document.getElementById('listening-game-area');
+    if(currentListenIndex >= listeningQuestions.length) {
+        showCongrats('Great listening skills! 👂🌟');
+        currentListenIndex = 0;
+        return;
+    }
+    
+    const q = listeningQuestions[currentListenIndex];
+    let optionsHTML = '';
+    const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+    shuffled.forEach(opt => {
+        optionsHTML += `<div class="listen-option" onclick="checkListening('${opt}','${q.answer}',this)">${opt}</div>`;
+    });
+    
+    area.innerHTML = `
+        <p style="color:#666;margin-bottom:15px;">Question ${currentListenIndex + 1} of ${listeningQuestions.length}</p>
+        <p style="font-size:1.2em;margin-bottom:15px;">Listen carefully and choose the weather! 👂</p>
+        <button class="listen-btn" onclick="speak('${q.sentence}')">🔊 Listen</button>
+        <div class="listen-options">${optionsHTML}</div>
+    `;
+    
+    // Auto-play
+    setTimeout(() => speak(q.sentence), 500);
+}
+
+function checkListening(selected, answer, element) {
+    const options = element.parentElement.querySelectorAll('.listen-option');
+    options.forEach(opt => opt.style.pointerEvents = 'none');
+    
+    if(selected === answer) {
+        element.style.borderColor = '#43e97b';
+        element.style.background = '#e8f5e9';
+        showFeedback(true);
+        addScore(2);
+    } else {
+        element.style.borderColor = '#f5576c';
+        element.style.background = '#fce4ec';
+        showFeedback(false);
+        options.forEach(opt => {
+            if(opt.textContent === answer) {
+                opt.style.borderColor = '#43e97b';
+                opt.style.background = '#e8f5e9';
+            }
+        });
+    }
+    
+    setTimeout(() => {
+        currentListenIndex++;
+        renderListeningQuestion();
+    }, 2000);
+}
+
+// ==================== PHONICS: LETTERS R-Z ====================
+const phonicsLetters = [
+    {letter:'R', word:'red', emoji:'🔴'},
+    {letter:'S', word:'sun', emoji:'☀️'},
+    {letter:'T', word:'tree', emoji:'🌳'},
+    {letter:'U', word:'umbrella', emoji:'☂️'},
+    {letter:'V', word:'van', emoji:'🚐'},
+    {letter:'W', word:'water', emoji:'💧'},
+    {letter:'X', word:'box', emoji:'📦'},
+    {letter:'Y', word:'yellow', emoji:'🟡'},
+    {letter:'Z', word:'zebra', emoji:'🦓'}
+];
+
+function initLetters() {
+    const grid = document.getElementById('letter-grid');
+    grid.innerHTML = '';
+    phonicsLetters.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'letter-card';
+        card.innerHTML = `${item.emoji}<br>${item.letter}`;
+        card.onclick = () => {
+            speak(item.letter + '. ' + item.letter + ' is for ' + item.word);
+            card.style.transform = 'scale(1.1) rotate(5deg)';
+            setTimeout(() => card.style.transform = '', 500);
+        };
+        grid.appendChild(card);
+    });
+}
+
+// ==================== PHONICS: SOUNDS GAME ====================
+const soundsData = [
+    {letter:'e', sound:'e as in pen', word:'pen', emoji:'🖊️'},
+    {letter:'r', sound:'r as in red', word:'red', emoji:'🔴'},
+    {letter:'d', sound:'d as in dog', word:'dog', emoji:'🐕'},
+    {letter:'p', sound:'p as in pen', word:'pen', emoji:'🖊️'},
+    {letter:'n', sound:'n as in nose', word:'nose', emoji:'👃'}
+];
+
+let soundsGameIndex = 0;
+
+function initSoundsGame() {
+    soundsGameIndex = 0;
+    renderSoundsQuestion();
+}
+
+function renderSoundsQuestion() {
+    const area = document.getElementById('sounds-game-area');
+    if(soundsGameIndex >= soundsData.length) {
+        showCongrats('Phonics star! 🌟 You know your sounds!');
+        soundsGameIndex = 0;
+        return;
+    }
+    
+    const current = soundsData[soundsGameIndex];
+    const otherWords = soundsData.filter(s => s.word !== current.word).map(s => s.word);
+    const options = [current.word, ...otherWords.slice(0,3)].sort(() => Math.random() - 0.5);
+    
+    let optionsHTML = '';
+    options.forEach(opt => {
+        optionsHTML += `<div class="quiz-option" onclick="checkSound('${opt}','${current.word}',this)">${opt}</div>`;
+    });
+    
+    area.innerHTML = `
+        <p style="font-size:1.2em;margin-bottom:15px;">Listen to the sound and choose the correct word! 🎵</p>
+        <button class="listen-btn" onclick="speak('${current.sound}')">🔊 Hear the Sound</button>
+        <p style="font-size:1.5em;margin:20px 0;">Which word starts with this sound?</p>
+        <div class="quiz-options">${optionsHTML}</div>
+    `;
+    
+    setTimeout(() => speak(current.sound), 500);
+}
+
+function checkSound(selected, answer, element) {
+    const options = element.parentElement.querySelectorAll('.quiz-option');
+    options.forEach(opt => opt.style.pointerEvents = 'none');
+    
+    if(selected === answer) {
+        element.classList.add('correct');
+        showFeedback(true);
+        addScore(2);
+    } else {
+        element.classList.add('wrong');
+        showFeedback(false);
+        options.forEach(opt => {
+            if(opt.textContent === answer) opt.classList.add('correct');
+        });
+    }
+    
+    setTimeout(() => {
+        soundsGameIndex++;
+        renderSoundsQuestion();
+    }, 2000);
+}
+
+// ==================== PHONICS: SIGHT WORDS ====================
+const sightWords = [
+    {word:'it', emoji:'👉', sentence:'It is a cat.'},
+    {word:'is', emoji:'✅', sentence:'It is sunny.'},
+    {word:'a', emoji:'🅰️', sentence:'I have a dog.'},
+    {word:'and', emoji:'➕', sentence:'Mum and dad.'},
+    {word:"isn't", emoji:'❌', sentence:"It isn't cold."}
+];
+
+function initSightWords() {
+    const grid = document.getElementById('sight-words-grid');
+    grid.innerHTML = '';
+    sightWords.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'sight-word-card';
+        card.innerHTML = `${item.emoji}<br>${item.word}`;
+        card.onclick = () => {
+            speak(item.word + '. ' + item.sentence);
+            card.style.transform = 'scale(1.1)';
+            card.style.boxShadow = '0 10px 30px rgba(79,172,254,0.5)';
+            setTimeout(() => {
+                card.style.transform = '';
+                card.style.boxShadow = '';
+            }, 800);
+        };
+        grid.appendChild(card);
+    });
+}
+
+// ==================== INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', () => {
+    // Preload speech
+    if('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+    }
+});
+</script>
+</body>
+</html>
